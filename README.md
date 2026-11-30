@@ -24,16 +24,16 @@ cd warehouse/retail_warehouse
 
 Install dbt package dependencies, if applicable:
 ```bash
-dbt deps
+dbt deps --profiles-dir .
 ```
 
 Verify the Snowflake connection:
 ```bash
-dbt debug
+dbt debug --profiles-dir .
 ```
 Generate the project manifest:
 ```bash
-dbt parse
+dbt parse --profiles-dir .
 ```
 
 Run dbt Models
@@ -81,8 +81,8 @@ Dagster Integration
 
 dbt models are integrated with Dagster as software-defined assets, allowing transformation workflows to be orchestrated and monitored alongside the data ingestion pipeline.
 
-Start the Dagster development server from the configured orchestration directory:
+Start the Dagster development server from the configured orchestration directory (before running the below command, remember to return to the project root directory):
 ```bash
-dagster dev
+dagster dev -m orchestration.definitions
 ```
 Access the Dagster UI at http://localhost:3000 to materialize assets and monitor pipeline executions.
